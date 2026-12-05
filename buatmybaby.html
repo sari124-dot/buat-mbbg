@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk My Favorit Person 💖</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffffff 35%, #b3e0ff 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* SLIDE 1: KOTAK KADO */
+        #gift-container {
+            text-align: center;
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .gift-box {
+            width: 140px;
+            height: 140px;
+            background: #ff4da6;
+            border-radius: 20px;
+            margin: 0 auto 15px;
+            position: relative;
+            box-shadow: 0 12px 25px rgba(255, 77, 166, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 100%;
+            background: #ffe6f2;
+        }
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 26px;
+            background: #ffe6f2;
+        }
+
+        .gift-ribbon {
+            font-size: 42px;
+            z-index: 2;
+            margin-top: -120px;
+        }
+
+        #gift-hint {
+            color: #d63384;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* KARTU UMUM */
+        .card-box {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #b3e0ff;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 123, 255, 0.15);
+            animation: popUp 0.6s ease;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .nailong-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid #ff80bf;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        #typing-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            min-height: 130px;
+            text-align: left;
+            background: #f4faff;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 4px solid #ff4da6;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        #button-group {
+            display: none;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-left {
+            background: #e0e0e0;
+            color: #888;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .btn-right {
+            background: #ff4da6;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 166, 0.4);
+        }
+
+        /* SLIDE 2: NGAMBEK */
+        .ngambek-img {
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+            margin: 0 auto 15px auto;
+            display: block;
+            border: 3px solid #ff4da6;
+        }
+
+        .secret-box {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+            background: #f4faff;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: left;
+            margin-bottom: 15px;
+            word-break: break-word;
+        }
+
+        .random-chars {
+            color: #99b3cc;
+            font-family: monospace;
+            font-size: 13px;
+            user-select: none;
+        }
+
+        #hidden-message {
+            display: none;
+            color: #d63384;
+            font-weight: bold;
+            background: #ffe6f2;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        .pin-box {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px dashed #ff4da6;
+        }
+
+        /* SLIDE 3 */
+        #slide-ketiga {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            height: 520px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: popUp 0.6s ease;
+        }
+
+        .bg-full-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .emoji-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+
+        .emoji-row {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+        }
+
+        .emoji-middle {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 5px;
+            box-sizing: border-box;
+        }
+
+        .overlay-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            width: 85%;
+            max-height: 75%;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(4px);
+            padding: 15px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .overlay-text {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #333;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .btn-loading {
+            width: 100%;
+            padding: 10px;
+            background: #ff4da6;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 77, 166, 0.4);
+            transition: 0.1s;
+        }
+
+        /* SLIDE 4 */
+        #slide-keempat {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #b3e0ff;
+            border-radius: 25px;
+            padding: 20px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 123, 255, 0.15);
+            animation: popUp 0.6s ease;
+        }
+
+        .s4-words {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            background: #fff0f7;
+            border: 2px solid #ff80bf;
+            border-radius: 15px;
+            padding: 14px;
+            text-align: left;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .s4-words:hover {
+            background: #ffe3f1;
+            transform: scale(1.01);
+        }
+
+        .s4-tap-hint {
+            font-size: 12px;
+            font-weight: bold;
+            color: #d63384;
+            margin-top: 8px;
+            display: block;
+            text-align: center;
+        }
+
+        #s4-love-reveal {
+            display: none;
+            background: #ffe6f2;
+            color: #e60073;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            border: 1px solid #ff4da6;
+            animation: popUp 0.35s ease;
+        }
+
+        .s4-full-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+            border: 3px solid #ff4da6;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* SLIDE TERAKHIR */
+        #slide-terakhir {
+            display: none;
+            background: rgba(255, 255, 255, 0.96);
+            border: 3px solid #b3e0ff;
+            border-radius: 25px;
+            padding: 18px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 123, 255, 0.18);
+            animation: popUp 0.6s ease;
+            z-index: 5;
+        }
+
+        .final-split {
+            display: flex;
+            align-items: stretch;
+            gap: 14px;
+            min-height: 300px;
+        }
+
+        .final-left-col {
+            flex: 1.25;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #final-typing-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #2b2b2b;
+            background: #f4faff;
+            border-left: 4px solid #ff4da6;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: left;
+            white-space: pre-line;
+            min-height: 220px;
+        }
+
+        .final-right-col {
+            flex: 0.95;
+            display: flex;
+        }
+
+        .final-right-img {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 3px solid #ff80bf;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+        #btn-lanjut-surat {
+            display: none;
+            margin-top: 14px;
+            width: 100%;
+            padding: 12px;
+            background: #ff4da6;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(255, 77, 166, 0.35);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        #btn-lanjut-surat:hover {
+            background: #e60073;
+            transform: scale(1.02);
+        }
+
+        /* SLIDE SURAT TAMBAHAN */
+        #slide-surat-tambahan {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #ffffff 30%, #d9f1ff 100%);
+            z-index: 20;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .falling-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 21;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -40px;
+            font-size: 22px;
+            animation: jatuhTurun linear forwards;
+            user-select: none;
+        }
+
+        @keyframes jatuhTurun {
+            0% {
+                transform: translateY(-40px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(108vh) rotate(360deg);
+                opacity: 0.85;
+            }
+        }
+
+        .letter-envelope-card {
+            position: relative;
+            z-index: 22;
+            background: #ffffff;
+            border: 3px solid #ff80bf;
+            border-radius: 26px;
+            padding: 28px 22px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(255, 77, 166, 0.22);
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .swipe-prompt {
+            background: #fff0f7;
+            border: 2px dashed #ff4da6;
+            border-radius: 16px;
+            padding: 18px 14px;
+            color: #d63384;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .swipe-arrow {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 6px;
+            animation: naikTurunPanah 1.1s infinite ease-in-out;
+        }
+
+        @keyframes naikTurunPanah {
+            0%, 100% { transform: translateY(4px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        #isi-pembuktian-surat {
+            display: none;
+            margin-top: 12px;
+            animation: popUp 0.5s ease;
+        }
+
+        .pembuktian-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d63384;
+            background: #fff0f7;
+            padding: 18px;
+            border-radius: 18px;
+            border: 2px solid #ff80bf;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: KOTAK KADO -->
+    <div id="gift-container" onclick="handleGiftClick()">
+        <div class="gift-box">
+            <div class="gift-ribbon">🎀</div>
+        </div>
+        <div id="gift-hint">Klik kadonya buat buka! 🎁</div>
+    </div>
+
+    <!-- SLIDE 1 (LANJUTAN): SURAT & NAILONG -->
+    <div id="letter-card" class="card-box">
+        <img src="nailong.jpg" alt="Nailong Lucu" class="nailong-img">
+        <div id="typing-text"></div>
+
+        <div id="button-group">
+            <button class="btn btn-left">ga dulu (yaudah aku ngambek)</button>
+            <button class="btn btn-right" onclick="lanjutKeSlideDua()">sayang donk (berarti kita lanjut)</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: NGAMBEK & PIN -->
+    <div id="slide-kedua" class="card-box">
+        <img src="ngambek.jpg" alt="Ngambek Tapi Kangen" class="ngambek-img">
+
+        <div class="secret-box">
+            <span class="random-chars">x9#mZq!kL2@pQv7&wEa*1$bRt9%yUj4(hFf3*zXn6)</span>
+            <div id="hidden-message">
+                "pasti tadi pencet (ga dulu) hpmhh..mauu ngambek deh 3 detik kalo lama lama ga bisaa mudahh kangen soalnyaa sama kamuu. btw buku gambar di atas bangku, apa kabar sayang ku lucuu,ganteng,gemoyy,ngambekan,dan cemburuan"
+            </div>
+            <span class="random-chars">cCd8-vVb2#mLk5!pQo7&wEa*3$bRt9%yUj5(hFf9@</span>
+
+            <div style="text-align: right; margin-top: 8px;">
+                <span id="pop-iloveyou" style="display: none; color: #ff4da6; font-weight: bold; font-size: 13px; margin-right: 8px;">i love you ❤️</span>
+                <span onclick="bukaPesanRahasia()" style="cursor: pointer; font-size: 24px;">❤️</span>
+            </div>
+        </div>
+
+        <div class="pin-box">
+            <p style="font-size: 13px; color: #333; margin: 0 0 8px 0; font-weight: bold;">🔒 Masukin PIN (1111) buat ke slide berikutnya:</p>
+            <input type="password" id="pin-input" placeholder="PIN..." maxlength="4" style="padding: 8px; width: 100px; text-align: center; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; letter-spacing: 3px;">
+            <button onclick="cekPin()" style="padding: 8px 15px; background: #ff4da6; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-left: 5px;">Buka</button>
+            <p id="pin-error" style="color: red; font-size: 11px; margin: 5px 0 0 0; display: none;">PIN-nya salah sayang! Coba 1111 🤭</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: FOTO FULL BACKGROUND, EMOJI PINGGIR, & TOMBOL LOADING -->
+    <div id="slide-ketiga">
+        <img src="nailong2.jpg" alt="Nailong Melirik" class="bg-full-img">
+
+        <div class="emoji-frame">
+            <div class="emoji-row">🥺 🥹 🥰 😇 🥺 🥹 🥰 😇</div>
+            <div class="emoji-middle">
+                <div>🥺<br>🥹<br>🥰<br>😇</div>
+                <div>😇<br>🥰<br>🥹<br>🥺</div>
+            </div>
+            <div class="emoji-row">😇 🥰 🥹 🥺 😇 🥰 🥹 🥺</div>
+        </div>
+
+        <div class="overlay-content">
+            <div class="overlay-text">
+                btw kamuuu udaahh sehatan belumm? udahh mandii belumm? udahh makann belumm? semoga udahh yaaa sayangg jagaa kesehatan kamuu lohh akuu janjii ga bakal bikin kamuu takutt ataupun sedihh lagii maaff yaaa akuu sering berlebihan karena hal kecill. sekarang akuu mauu nyaa kamuu sehat, kamuu bahagiaa dann kitaa bisaa barengg barengg teruss yaa. jangann tinggalin akuu pliss udahh kecintaan ginii masaa harus belajar merelakan pulaa 🥺
+            </div>
+            <button id="btn-cinta" class="btn-loading" onclick="mulaiLoadingCinta()">cinta sarii ke irfaan (0%)</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: KATA DI ATAS, GAMBAR FULL DI BAWAH -->
+    <div id="slide-keempat">
+        <div id="s4-kata" class="s4-words" onclick="pencetKataSlideEmpat()">
+            "sayanggg yangg only one in my heartt kamuu percayaa ajaa yaaa samaa akuu, akuu mauu nyaa kamuu doankk, janjiii gaa bakall aneh anehh dan yaaa kamuuu kaloo ngambek jan lama lamaa napaa susahh bangett bujukk nyaa btww btww lanjutt yaaak ke slide terakhir"
+            <span class="s4-tap-hint">👆 Pencet tulisan ini buat lanjut!</span>
+        </div>
+
+        <div id="s4-love-reveal">
+            i lovee youu moree princeee irfaaann 💖
+        </div>
+
+        <img src="nailong3.jpg" alt="Semoga Kena Hatinya" class="s4-full-img">
+    </div>
+
+    <!-- SLIDE TERAKHIR: FOTO FULL DI KANAN KATA-KATA + TOMBOL LANJUT -->
+    <div id="slide-terakhir">
+        <div class="final-split">
+            <div class="final-left-col">
+                <div id="final-typing-text"></div>
+            </div>
+            <div class="final-right-col">
+                <img src="nailong4.jpg" alt="Nailong Berkaca-kaca" class="final-right-img">
+            </div>
+        </div>
+        <button id="btn-lanjut-surat" onclick="bukaSlideSuratTambahan()">Lanjut 💌</button>
+    </div>
+
+    <!-- SLIDE SURAT TAMBAHAN: GESER KE ATAS + HUJAN BUNGA & LOVE -->
+    <div id="slide-surat-tambahan">
+        <div class="falling-layer" id="falling-layer"></div>
+
+        <div class="letter-envelope-card" id="letter-envelope-card">
+            <div id="swipe-trigger" class="swipe-prompt" onclick="bukaSuratPembuktian()">
+                <span class="swipe-arrow">⬆️</span>
+                Surat ini perlu dibuka.<br>
+                Geser ke atas (atau pencet di sini) buat ngebuka suratnya ya!
+            </div>
+
+            <div id="isi-pembuktian-surat">
+                <div class="pembuktian-text">
+                    inii semuaa pembuktian darii sarii buat irfaan 🌸💖
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let avoidCount = 0;
+        const maxAvoid = 3;
+        const giftContainer = document.getElementById('gift-container');
+        const giftHint = document.getElementById('gift-hint');
+
+        const pesanSurat = `"mwehehe sayanggg inii untukk kamuu lohh yaaa my favorit person"\n\nmauu mintaa maaf tapii kamuu deh yang salah bisa bisa nya gitu buat aku jatuh cinta sedalam ini mana akhir akhir ini aku kangen mulu sama kamuu gantengg nyaa akuu btw sayangg aku gaa?`;
+
+        function handleGiftClick() {
+            if (avoidCount < maxAvoid) {
+                avoidCount++;
+                const randomX = (Math.random() - 0.5) * 180;
+                const randomY = (Math.random() - 0.5) * 180;
+                giftContainer.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+                const kataGodaan = [
+                    "Eits, meleset! Coba lagi 😜",
+                    "Wlee, kurang cepet! 🏃💨",
+                    "Sekali lagi deh, janji kebuka! 🤭"
+                ];
+                giftHint.innerText = kataGodaan[avoidCount - 1];
+            } else {
+                giftContainer.style.display = 'none';
+                document.getElementById('letter-card').style.display = 'block';
+                mulaiMengetik();
+            }
+        }
+
+        let indexHuruf = 0;
+        function mulaiMengetik() {
+            const targetTeks = document.getElementById('typing-text');
+            if (indexHuruf < pesanSurat.length) {
+                targetTeks.innerHTML += pesanSurat.charAt(indexHuruf);
+                indexHuruf++;
+                setTimeout(mulaiMengetik, 45);
+            } else {
+                document.getElementById('button-group').style.display = 'flex';
+            }
+        }
+
+        function lanjutKeSlideDua() {
+            document.getElementById('letter-card').style.display = 'none';
+            document.getElementById('slide-kedua').style.display = 'block';
+        }
+
+        function bukaPesanRahasia() {
+            document.getElementById('hidden-message').style.display = 'block';
+            document.getElementById('pop-iloveyou').style.display = 'inline';
+        }
+
+        function cekPin() {
+            const inputPin = document.getElementById('pin-input').value;
+            if (inputPin === "1111") {
+                document.getElementById('slide-kedua').style.display = 'none';
+                document.getElementById('slide-ketiga').style.display = 'block';
+            } else {
+                document.getElementById('pin-error').style.display = 'block';
+            }
+        }
+
+        let persentaseCinta = 0;
+        let isLagiLoading = false;
+        function mulaiLoadingCinta() {
+            if (isLagiLoading) return;
+            isLagiLoading = true;
+            const btn = document.getElementById('btn-cinta');
+
+            let timer = setInterval(() => {
+                persentaseCinta += 5;
+                if (persentaseCinta <= 100) {
+                    btn.innerText = `cinta sarii ke irfaan (${persentaseCinta}%)`;
+                    btn.style.background = `linear-gradient(90deg, #ff1a8c ${persentaseCinta}%, #ff4da6 ${persentaseCinta}%)`;
+                } else {
+                    clearInterval(timer);
+                    btn.innerText = "Cinta Sarii 100% buat Irfaan! 🥰💖";
+                    btn.style.background = "#28a745";
+
+                    setTimeout(() => {
+                        document.getElementById('slide-ketiga').style.display = 'none';
+                        document.getElementById('slide-keempat').style.display = 'block';
+                    }, 500);
+                }
+            }, 60);
+        }
+
+        let sudahDipencetS4 = false;
+        function pencetKataSlideEmpat() {
+            if (sudahDipencetS4) return;
+            sudahDipencetS4 = true;
+
+            document.getElementById('s4-love-reveal').style.display = 'block';
+
+            setTimeout(() => {
+                lanjutKeSlideTerakhir();
+            }, 1400);
+        }
+
+        const pesanTerakhir = `sayanggg maafinn akuu yaa seringg bikinn kamuu takutt tapii jujurr akuu jugaa takutt, takutt kaloo kamuu bakal capee, bakal tersakitii samaa sikap akuu, akuu takutt kehilangann kamuu lohh, kaloo bolehh akuu egoiss akuu mauu samaa kamuu teruss. i lovee youu moreee my baby boy, my heart, my life, and world. jangan tinggalin akuu yaa... akuu takutt sayangg🥺`;
+
+        let indexTerakhir = 0;
+        function mulaiMengetikTerakhir() {
+            const target = document.getElementById('final-typing-text');
+            if (indexTerakhir < pesanTerakhir.length) {
+                target.innerHTML += pesanTerakhir.charAt(indexTerakhir);
+                indexTerakhir++;
+                setTimeout(mulaiMengetikTerakhir, 38);
+            } else {
+                document.getElementById('btn-lanjut-surat').style.display = 'block';
+            }
+        }
+
+        function lanjutKeSlideTerakhir() {
+            document.getElementById('slide-keempat').style.display = 'none';
+            document.getElementById('slide-terakhir').style.display = 'block';
+            indexTerakhir = 0;
+            document.getElementById('final-typing-text').innerHTML = '';
+            mulaiMengetikTerakhir();
+        }
+
+        function bukaSlideSuratTambahan() {
+            document.getElementById('slide-terakhir').style.display = 'none';
+            document.getElementById('slide-surat-tambahan').style.display = 'flex';
+            mulaiHujanBungaDanLove();
+            aktifkanGeserKeAtas();
+        }
+
+        let suratSudahTerbuka = false;
+        function bukaSuratPembuktian() {
+            if (suratSudahTerbuka) return;
+            suratSudahTerbuka = true;
+
+            const card = document.getElementById('letter-envelope-card');
+            card.style.transform = 'translateY(-18px)';
+            setTimeout(() => {
+                card.style.transform = 'translateY(0)';
+                document.getElementById('swipe-trigger').style.display = 'none';
+                document.getElementById('isi-pembuktian-surat').style.display = 'block';
+            }, 220);
+        }
+
+        function aktifkanGeserKeAtas() {
+            const card = document.getElementById('letter-envelope-card');
+            let startY = 0;
+
+            card.addEventListener('touchstart', (e) => {
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+
+            card.addEventListener('touchmove', (e) => {
+                if (suratSudahTerbuka) return;
+                const currentY = e.touches[0].clientY;
+                const selisih = startY - currentY;
+                if (selisih > 0) {
+                    card.style.transform = `translateY(${-Math.min(selisih, 90)}px)`;
+                }
+            }, { passive: true });
+
+            card.addEventListener('touchend', (e) => {
+                if (suratSudahTerbuka) return;
+                const endY = e.changedTouches[0].clientY;
+                if (startY - endY > 55) {
+                    bukaSuratPembuktian();
+                } else {
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        function mulaiHujanBungaDanLove() {
+            const layer = document.getElementById('falling-layer');
+            const emojis = ['🌸', '🌷', '🌺', '💖', '💕', '❤️', '💐'];
+
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.className = 'falling-item';
+                item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                item.style.left = Math.random() * 95 + 'vw';
+                item.style.fontSize = (18 + Math.random() * 14) + 'px';
+                const durasi = 3.2 + Math.random() * 2.5;
+                item.style.animationDuration = durasi + 's';
+
+                layer.appendChild(item);
+
+                setTimeout(() => {
+                    item.remove();
+                }, durasi * 1000);
+            }, 220);
+        }
+    </script>
+
+</body>
+</html>
